@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltPlay Deal Strategy – Saman Mortazavi | Yuno</title>
+  <style>
+    :root {
+      --bg: #090909;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --border: #222222;
+      --accent: #DCFE6D;
+      --accent-dim: rgba(220,254,109,0.12);
+      --text: #f0f0f0;
+      --muted: #888;
+      --danger: #ff4d4d;
+      --success: #00c48c;
+      --warn: #f59e0b;
+      --blue: #60a5fa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(9,9,9,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+    .nav-logo {
+      background: var(--accent); color: #000; font-weight: 800;
+      font-size: 13px; padding: 3px 10px; border-radius: 4px; letter-spacing: 1px;
+    }
+    .nav-title { font-size: 13px; color: var(--muted); }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 12px; color: var(--muted); text-decoration: none;
+      text-transform: uppercase; letter-spacing: 0.5px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; padding: 120px 2rem 80px;
+      display: flex; flex-direction: column; justify-content: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .hero-label {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800;
+      line-height: 1.1; margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 600px;
+      margin-bottom: 3rem;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .kpi {
+      background: var(--surface); padding: 1.5rem;
+      transition: background 0.2s;
+    }
+    .kpi:hover { background: var(--surface2); }
+    .kpi-val {
+      font-size: 2rem; font-weight: 800; color: var(--accent);
+      letter-spacing: -1px; line-height: 1;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-delta { font-size: 11px; color: var(--success); margin-top: 4px; }
+    .hero-tag { font-size: 12px; color: var(--muted); }
+    .hero-tag strong { color: var(--text); }
+
+    /* SECTIONS */
+    section { padding: 80px 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.75rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-label::before { content: ''; display: block; width: 16px; height: 1px; background: var(--accent); }
+    h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2.5rem; font-size: 0.95rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 80px 0; max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+    /* CARDS */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+    }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .card ul { list-style: none; padding: 0; }
+    .card ul li::before { content: '→ '; color: var(--accent); }
+
+    /* TAGS */
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; padding: 3px 10px; border-radius: 20px;
+      font-weight: 600; letter-spacing: 0.3px;
+    }
+    .tag-green { background: rgba(0,196,140,0.12); color: var(--success); border: 1px solid rgba(0,196,140,0.2); }
+    .tag-red { background: rgba(255,77,77,0.12); color: var(--danger); border: 1px solid rgba(255,77,77,0.2); }
+    .tag-yellow { background: rgba(245,158,11,0.12); color: var(--warn); border: 1px solid rgba(245,158,11,0.2); }
+    .tag-blue { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+
+    /* RISK CARDS */
+    .risk-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .risk-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--danger);
+      border-radius: 8px; padding: 1rem 1.25rem;
+    }
+    .risk-item h4 { font-size: 0.875rem; margin-bottom: 4px; }
+    .risk-item p { font-size: 0.8rem; color: var(--muted); }
+
+    /* AMBIGUITY CARDS */
+    .ambiguity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .ambiguity-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: 8px; padding: 1rem 1.25rem;
+    }
+    .ambiguity-item h4 { font-size: 0.875rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .ambiguity-item p { font-size: 0.8rem; color: var(--muted); }
+    .ambiguity-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(245,158,11,0.15); color: var(--warn);
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* STAKEHOLDER SWITCHER */
+    .stakeholder-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .stk-btn {
+      padding: 0.6rem 1.25rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: 0.875rem; cursor: pointer;
+      transition: all 0.2s; font-weight: 500;
+    }
+    .stk-btn:hover { border-color: var(--accent); color: var(--text); }
+    .stk-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+    .stk-panel { display: none; }
+    .stk-panel.active { display: block; }
+    .stk-header {
+      display: flex; align-items: flex-start; gap: 1.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .stk-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 800; flex-shrink: 0;
+    }
+    .stk-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .stk-info .stk-role { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+    .stk-info .stk-quote {
+      font-size: 0.8rem; color: var(--text); font-style: italic;
+      border-left: 2px solid var(--accent); padding-left: 10px;
+    }
+    .stk-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+    @media (max-width: 768px) { .stk-grid { grid-template-columns: 1fr; } }
+    .stk-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .stk-card h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 0.75rem; }
+    .stk-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+    .stk-card ul { list-style: none; padding: 0; }
+    .stk-card ul li { font-size: 0.8rem; color: var(--muted); padding: 3px 0; }
+    .stk-card ul li::before { content: '• '; color: var(--accent); }
+    .stk-card .tactic-item {
+      background: var(--bg); border-radius: 6px;
+      padding: 0.6rem 0.8rem; margin-bottom: 6px;
+      font-size: 0.775rem; color: var(--muted);
+      border-left: 2px solid var(--accent);
+    }
+
+    /* FINANCIAL MODEL */
+    .fin-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 768px) { .fin-layout { grid-template-columns: 1fr; } }
+    .fin-controls {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .fin-controls h3 { font-size: 0.875rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .slider-group { margin-bottom: 1.5rem; }
+    .slider-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .slider-label span { font-size: 0.875rem; }
+    .slider-label .slider-val { font-weight: 700; color: var(--accent); font-size: 1rem; }
+    input[type=range] {
+      width: 100%; -webkit-appearance: none; height: 4px;
+      border-radius: 2px; background: var(--border); outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: var(--accent); cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(220,254,109,0.15);
+    }
+    .slider-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .fin-results { display: flex; flex-direction: column; gap: 1rem; }
+    .fin-result-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .fin-result-card.accent-card {
+      background: var(--accent-dim); border-color: rgba(220,254,109,0.3);
+    }
+    .fin-result-card .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .fin-result-card .value { font-size: 1.75rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .fin-result-card.accent-card .value { color: var(--accent); }
+    .fin-result-card .sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .assumption-box {
+      margin-top: 1rem; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1rem;
+    }
+    .assumption-box p { font-size: 0.775rem; color: var(--muted); line-height: 1.7; }
+
+    /* PRICING TABLE */
+    .price-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      margin-bottom: 1.5rem; font-size: 0.875rem;
+    }
+    .price-table th {
+      background: var(--surface2); padding: 12px 16px;
+      text-align: left; font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--muted);
+    }
+    .price-table th:first-child { border-radius: 8px 0 0 0; }
+    .price-table th:last-child { border-radius: 0 8px 0 0; }
+    .price-table td { padding: 12px 16px; border-top: 1px solid var(--border); }
+    .price-table tr:hover td { background: var(--surface2); }
+    .price-table .highlight td {
+      background: var(--accent-dim) !important; color: var(--accent);
+      font-weight: 700; border-color: rgba(220,254,109,0.2);
+    }
+    .price-table .yuno-col { color: var(--accent); font-weight: 700; }
+    .savings { font-size: 0.8rem; color: var(--success); }
+
+    /* 3-YEAR VALUE */
+    .three-year {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .three-year table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .three-year th { background: var(--surface2); padding: 12px 16px; text-align: right; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .three-year th:first-child { text-align: left; }
+    .three-year td { padding: 12px 16px; border-top: 1px solid var(--border); text-align: right; color: var(--muted); }
+    .three-year td:first-child { text-align: left; color: var(--text); font-weight: 500; }
+    .three-year tr.total td { color: var(--accent); font-weight: 800; font-size: 1rem; border-top: 2px solid rgba(220,254,109,0.3); }
+
+    /* OBJECTIONS */
+    .objection-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .objection-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .objection-header {
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .objection-header:hover { background: var(--surface2); }
+    .objection-header-left { display: flex; align-items: center; gap: 12px; }
+    .obj-person {
+      font-size: 11px; padding: 3px 10px; border-radius: 20px;
+      font-weight: 700; letter-spacing: 0.3px; white-space: nowrap;
+    }
+    .obj-priya { background: rgba(96,165,250,0.12); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+    .obj-carlos { background: rgba(0,196,140,0.12); color: var(--success); border: 1px solid rgba(0,196,140,0.2); }
+    .obj-jason { background: rgba(245,158,11,0.12); color: var(--warn); border: 1px solid rgba(245,158,11,0.2); }
+    .obj-melissa { background: rgba(220,254,109,0.12); color: var(--accent); border: 1px solid rgba(220,254,109,0.2); }
+    .objection-header h4 { font-size: 0.875rem; font-weight: 600; }
+    .objection-arrow { color: var(--muted); font-size: 1rem; transition: transform 0.2s; flex-shrink: 0; }
+    .objection-item.open .objection-arrow { transform: rotate(180deg); }
+    .objection-body {
+      display: none; padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .objection-body.visible { display: block; padding-top: 1.25rem; }
+    .objection-body p { font-size: 0.875rem; color: var(--muted); line-height: 1.8; }
+    .objection-cta {
+      margin-top: 1rem; background: var(--bg); border-radius: 6px;
+      padding: 0.75rem 1rem; font-size: 0.8rem; color: var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 6px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-dot {
+      position: absolute; left: -2rem; top: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(220,254,109,0.2);
+    }
+    .timeline-dot.warn { background: var(--warn); box-shadow: 0 0 0 3px rgba(245,158,11,0.2); }
+    .timeline-dot.success { background: var(--success); box-shadow: 0 0 0 3px rgba(0,196,140,0.2); }
+    .timeline-week { font-size: 0.75rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .timeline-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .timeline-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+    .timeline-win {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.75rem; color: var(--success); margin-top: 6px;
+      background: rgba(0,196,140,0.08); padding: 3px 8px; border-radius: 4px;
+    }
+    .timeline-resources {
+      margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .resource-tag {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 4px;
+      background: rgba(96,165,250,0.08); color: var(--blue);
+      border: 1px solid rgba(96,165,250,0.15);
+    }
+
+    /* RISKS TABLE */
+    .risk-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .risk-table th { text-align: left; padding: 10px 12px; background: var(--surface2); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .risk-table td { padding: 10px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+    .risk-table td:first-child { font-weight: 600; color: var(--danger); }
+    .risk-table td:last-child { color: var(--muted); font-size: 0.8rem; }
+    .risk-table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem;
+      text-align: center; color: var(--muted); font-size: 0.8rem;
+    }
+    footer strong { color: var(--accent); }
+
+    /* COMPETITIVE */
+    .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 640px) { .comp-grid { grid-template-columns: 1fr; } }
+    .comp-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem;
+    }
+    .comp-card.winner { border-color: rgba(220,254,109,0.4); background: var(--accent-dim); }
+    .comp-card h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 1rem; }
+    .comp-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .comp-row:last-child { border: none; }
+    .comp-row .metric { font-size: 0.75rem; color: var(--muted); }
+    .comp-row .val { font-size: 0.8rem; font-weight: 600; }
+    .comp-row .val.good { color: var(--success); }
+    .comp-row .val.bad { color: var(--danger); }
+    .comp-row .val.neutral { color: var(--warn); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      h1 { font-size: 2rem; }
+      .fin-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-logo">YUNO</span>
+    <span class="nav-title">VoltPlay Deal Strategy</span>
+  </div>
+  <div class="nav-links">
+    <a href="#assessment">Assessment</a>
+    <a href="#stakeholders">Stakeholders</a>
+    <a href="#financials">Financials</a>
+    <a href="#objections">Objections</a>
+    <a href="#plan">90-Day Plan</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Senior Account Executive · VoltPlay Proposal</div>
+  <h1>Winning <span>VoltPlay</span>:<br/>A $57M Opportunity</h1>
+  <p class="hero-sub">
+    VoltPlay is leaking $11M/year in failed transactions. Adyen can't fix it structurally.
+    Here's how Yuno wins this deal in 6 weeks.
+  </p>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-val" id="hero-revenue">$0</div>
+      <div class="kpi-label">Annual Revenue Recovery</div>
+      <div class="kpi-delta">↑ via local acquiring in LatAm + SEA</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val" id="hero-savings">$0</div>
+      <div class="kpi-label">Annual Cost Savings vs. Adyen today</div>
+      <div class="kpi-delta">↑ 35 bps cheaper than current rate</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val" id="hero-total">$0</div>
+      <div class="kpi-label">3-Year Cumulative Value</div>
+      <div class="kpi-delta">↑ scales to $400M+ TPV in Year 2</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">2.85%</div>
+      <div class="kpi-label">Proposed Blended MDR</div>
+      <div class="kpi-delta">↓ vs. Adyen 3.20% today / 2.95% re-pitch</div>
+    </div>
+  </div>
+  <p class="hero-tag">
+    Prepared by <strong>Saman Mortazavi</strong> · Yuno Business Development ·
+    <span id="hero-date"></span>
+  </p>
+</div>
+
+<hr class="divider" />
+
+<!-- SECTION 1: ASSESSMENT -->
+<section id="assessment">
+  <div class="section-label">Section 01</div>
+  <h2>Deal Qualification &amp; Strategic Assessment</h2>
+  <p class="section-sub">Is VoltPlay a good fit? What are the risks? What are we missing?</p>
+
+  <!-- Qualification verdict -->
+  <div class="card" style="border-color:rgba(0,196,140,0.3);background:rgba(0,196,140,0.04);margin-bottom:2rem;">
+    <h3><span class="tag tag-green">✓ Tier 1 Strategic Deal</span></h3>
+    <p style="margin-top:0.75rem;color:var(--text);font-size:0.9rem;">
+      VoltPlay is an ideal Yuno customer: $240M → $400M+ TPV, 18-market multi-region complexity, gaming vertical (high-frequency, low-ATV, approval-rate-sensitive), and a clear structural pain point that Adyen cannot fix. The board-level intro and 90-day contract deadline create a real buying window. Win this deal and Yuno gets a Series C-bound gaming reference client in SEA.
+    </p>
+  </div>
+
+  <div class="card-grid" style="margin-bottom:2rem;">
+    <div class="card">
+      <h3>✓ Why VoltPlay Fits Yuno</h3>
+      <ul>
+        <li>$240M TPV growing to $400M+ — sweet spot for orchestration ROI</li>
+        <li>18-market footprint with expansion to India, Nigeria, South Africa</li>
+        <li>Gaming = high tx frequency, $12.40 ATV — every approval point = real revenue</li>
+        <li>Local acquiring problem is exactly what Yuno was built to solve</li>
+        <li>Implementation risk LOW: additive approach, Adyen stays in stack</li>
+        <li>Strategic reference value: gaming vertical anchor client for SEA/LatAm</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⚠ Implementation Risk Assessment</h3>
+      <ul>
+        <li>Jason (CTO) hasn't been in any call — veto risk is real</li>
+        <li>6-week decision timeline is tight for 3-vendor evaluation</li>
+        <li>Adyen rep has a personal relationship with Carlos (CFO)</li>
+        <li>Mitigation: Send API docs to Jason NOW, before formal proposal</li>
+        <li>Mitigation: Propose 30-day parallel pilot as fallback</li>
+        <li>Mitigation: Yuno CFO call directly with Carlos to build trust</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TOP 3 RISKS -->
+  <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:0.75rem;">Top 3 Risks to Close</h3>
+  <div class="risk-list" style="margin-bottom:2.5rem;">
+    <div class="risk-item">
+      <h4>🥇 Risk 1: Adyen's re-pitch + Carlos's personal relationship with Adyen's rep</h4>
+      <p>Carlos is the skeptic and controls the purse. Adyen's rep has a pre-existing relationship — price discounts and personal trust are hard to beat with logic alone. Counter: Yuno CFO joins the Carlos call; frame the $11M revenue recovery as the EBITDA story Carlos needs for Series C.</p>
+    </div>
+    <div class="risk-item">
+      <h4>🥈 Risk 2: Jason's technical veto — we're selling blind</h4>
+      <p>Priya is our champion but Jason controls engineering and has never been in a conversation. He might be perfectly happy with Adyen. If Jason goes into the technical deep-dive as a skeptic without prior exposure to Yuno, we lose the meeting. Counter: Send sandbox + API docs proactively before the proposal lands.</p>
+    </div>
+    <div class="risk-item">
+      <h4>🥉 Risk 3: 6-week decision window with 3 competing stakeholder priorities</h4>
+      <p>Priya wants approval rates, Carlos wants cost savings, Melissa wants India/Nigeria/SA expansion. If we don't resolve these into one coherent narrative, different stakeholders will stall. Counter: Lead with revenue ($11M) → translate to EBITDA for Carlos → position expansion as the unlock.</p>
+    </div>
+  </div>
+
+  <!-- 6 AMBIGUITIES -->
+  <h3 style="font-size:0.75rem;margin-bottom:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">6 Critical Dossier Ambiguities — What We Don't Know</h3>
+  <div class="ambiguity-grid">
+    <div class="ambiguity-item">
+      <h4><div class="ambiguity-num">1</div>Root cause of LatAm approval rate drop is unconfirmed</h4>
+      <p>Priya suspects cross-border routing. But 62% YoY growth may have shifted customer mix toward first-time buyers — higher inherent decline rates. <strong>Action:</strong> Request Adyen decline reason codes before finalizing the proposal.</p>
+    </div>
+    <div class="ambiguity-item">
+      <h4><div class="ambiguity-num">2</div>Carlos vs. Priya priority conflict</h4>
+      <p>Carlos wants cost savings; Priya wants approval rate improvement. These are different business cases. <strong>Resolution:</strong> Lead with revenue ($11M), then translate to EBITDA impact. One proposal, two narratives.</p>
+    </div>
+    <div class="ambiguity-item">
+      <h4><div class="ambiguity-num">3</div>Volume understated — 26M attempts vs. 19.4M approvals</h4>
+      <p>At ~75% blended approval rate, VoltPlay is attempting ~26M transactions/year. If pricing is on attempted tx, not just approved, Yuno's pricing model needs to account for this.</p>
+    </div>
+    <div class="ambiguity-item">
+      <h4><div class="ambiguity-num">4</div>Jason's actual stance is unknown</h4>
+      <p>Priya may be running this evaluation without full CTO buy-in. Jason could be happy with Adyen. <strong>Action:</strong> Must get Jason into the room before the formal proposal — not after.</p>
+    </div>
+    <div class="ambiguity-item">
+      <h4><div class="ambiguity-num">5</div>Adyen's "smart retry" — vaporware or real?</h4>
+      <p>Q1 2025 launch is AFTER the January 15 contract renewal deadline. And retry logic doesn't fix structural cross-border acquiring. VoltPlay can't wait on a promise. But we need a technical rebuttal ready.</p>
+    </div>
+    <div class="ambiguity-item">
+      <h4><div class="ambiguity-num">6</div>Current markets vs. expansion tension</h4>
+      <p>Melissa cares about India/Nigeria/South Africa. The pain is in LatAm/SEA. A proposal that only fixes current markets risks losing the CEO. <strong>Resolution:</strong> Expansion capability is the strategic hook; approval rate fix is the financial proof point.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION 2: STAKEHOLDERS -->
+<section id="stakeholders">
+  <div class="section-label">Section 02</div>
+  <h2>Stakeholder Engagement Strategy</h2>
+  <p class="section-sub">Different people care about different things. Click each stakeholder to see their tailored strategy.</p>
+
+  <div class="stakeholder-tabs">
+    <button class="stk-btn active" onclick="showStakeholder('priya', this)">🔵 Priya Menon — Head of Payments</button>
+    <button class="stk-btn" onclick="showStakeholder('carlos', this)">🟢 Carlos Ruiz — VP Finance</button>
+    <button class="stk-btn" onclick="showStakeholder('jason', this)">🟡 Jason Koh — CTO</button>
+    <button class="stk-btn" onclick="showStakeholder('melissa', this)">🟢 Melissa Tran — CEO</button>
+  </div>
+
+  <!-- PRIYA -->
+  <div class="stk-panel active" id="panel-priya">
+    <div class="stk-header">
+      <div class="stk-avatar" style="background:rgba(96,165,250,0.12);color:var(--blue);">PM</div>
+      <div class="stk-info">
+        <h3>Priya Menon — Head of Payments <span class="tag tag-blue" style="margin-left:8px;">Champion</span></h3>
+        <div class="stk-role">Ex-Grab, ex-Visa · 18 months at VoltPlay · Primary evaluator</div>
+        <div class="stk-quote">"We're leaving millions on the table with these approval rates. I need a partner who treats gaming transactions with the urgency they deserve."</div>
+      </div>
+    </div>
+    <div class="stk-grid">
+      <div class="stk-card">
+        <h4>Value Proposition</h4>
+        <p>Yuno gives you <strong>local acquiring in Brazil (Cielo, Rede) and Mexico (OpenPay) on Day 1</strong> — not a Q1 2025 roadmap promise. That's the structural fix Adyen's retry logic can't replicate. Local acquiring changes what the issuer sees; retry logic just re-attempts the same rejected transaction.</p>
+      </div>
+      <div class="stk-card">
+        <h4>Key Messages</h4>
+        <ul>
+          <li>Local acquiring improves LatAm approval by 8–15pp — not 2–3pp from retry logic</li>
+          <li>DANA, OVO, SPEI, PSE already supported — no 4–6 month integration queues</li>
+          <li>inDrive (similar LatAm/SEA profile): 70% → 90% approval rate with Yuno, $30M recovered</li>
+          <li>Priya's team goes from 40% firefighting to 20% — capacity freed for new markets</li>
+        </ul>
+      </div>
+      <div class="stk-card">
+        <h4>Engagement Tactics</h4>
+        <div class="tactic-item">Send "Approval Rate Deep Dive" doc before formal proposal — show LatAm local acquiring architecture diagram</div>
+        <div class="tactic-item">Offer sandbox environment + API docs for her team to test now, no commitment required</div>
+        <div class="tactic-item">Propose 30-day parallel pilot on LatAm transactions — let data close the deal, not slides</div>
+        <div class="tactic-item">Set up 30-min call with Yuno's Head of Solutions (gaming vertical)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARLOS -->
+  <div class="stk-panel" id="panel-carlos">
+    <div class="stk-header">
+      <div class="stk-avatar" style="background:rgba(0,196,140,0.12);color:var(--success);">CR</div>
+      <div class="stk-info">
+        <h3>Carlos Ruiz — VP Finance / CFO <span class="tag tag-yellow" style="margin-left:8px;">Skeptic</span></h3>
+        <div class="stk-role">Ex-investment banking · Pre-Series A hire · Controls budget &amp; vendor approval</div>
+        <div class="stk-quote">"Adyen is expensive, but they're Adyen. I need to see a model that shows real savings — and I need to believe you'll still be around in 3 years."</div>
+      </div>
+    </div>
+    <div class="stk-grid">
+      <div class="stk-card">
+        <h4>Value Proposition</h4>
+        <p>Yuno saves VoltPlay <strong>$840K/year vs. current Adyen spend</strong> — and $240K vs. Adyen's aggressive re-pitch at 2.95%. But the real story for Carlos is the $11M revenue recovery that translates directly to EBITDA improvement ahead of Series C. This is a 7x ROI in Year 1.</p>
+      </div>
+      <div class="stk-card">
+        <h4>Key Messages</h4>
+        <ul>
+          <li>Pricing: 2.85% blended — beats Adyen re-pitch by 10bps; $240K/year better</li>
+          <li>At $400M Year 2 TPV: savings vs. Adyen grow to $400K/year</li>
+          <li>Backed by a16z, Tiger Global, DST — same investors as Stripe's early stage</li>
+          <li>SOC 2 Type 2, PCI-DSS Level 1, $25M Series A — not a startup risk</li>
+          <li>Contractual protection available: SLA penalties, source code escrow</li>
+        </ul>
+      </div>
+      <div class="stk-card">
+        <h4>Engagement Tactics</h4>
+        <div class="tactic-item">1-page ROI summary with before/after P&amp;L impact — revenue + cost in one view</div>
+        <div class="tactic-item">Share inDrive case study: $30M revenue recovered, comparable LatAm/SEA profile</div>
+        <div class="tactic-item">Offer reference call with CFO from a comparable-sized merchant</div>
+        <div class="tactic-item">VP-level meeting: Carlos + Yuno CFO — financial credibility, not sales pitch</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JASON -->
+  <div class="stk-panel" id="panel-jason">
+    <div class="stk-header">
+      <div class="stk-avatar" style="background:rgba(245,158,11,0.12);color:var(--warn);">JK</div>
+      <div class="stk-info">
+        <h3>Jason Koh — CTO <span class="tag tag-red" style="margin-left:8px;">Gatekeeper — not in room yet</span></h3>
+        <div class="stk-role">Co-founder · Built entire tech stack · Controls engineering resources &amp; has veto power</div>
+        <div class="stk-quote">"We already spent 6 months integrating Adyen. Why would we add another layer of complexity?"</div>
+      </div>
+    </div>
+    <div class="stk-grid">
+      <div class="stk-card">
+        <h4>Value Proposition</h4>
+        <p>Yuno sits <strong>above your existing Adyen integration — Adyen stays in your stack</strong>. Not a rip-and-replace. You don't touch a single line of current code. For a team that already has a working PSP integration, time-to-live with Yuno is typically 2–3 weeks.</p>
+      </div>
+      <div class="stk-card">
+        <h4>Key Messages</h4>
+        <ul>
+          <li>Adyen stays as a PSP — Yuno is the routing layer above it (additive, not replacement)</li>
+          <li>REST API, full sandbox, SDKs for iOS/Android/Web, first payment in &lt;5 min</li>
+          <li>PCI-DSS Level 1 — Yuno handles compliance scope, reducing engineering burden</li>
+          <li>No new payment method integrations ever — Yuno has 1,000+ methods already active</li>
+          <li>Typical integration: 2–3 weeks for team with existing PSP experience</li>
+        </ul>
+      </div>
+      <div class="stk-card">
+        <h4>Engagement Tactics</h4>
+        <div class="tactic-item">⚡ Send API docs + sandbox credentials TODAY — before formal proposal. Don't wait for him to ask.</div>
+        <div class="tactic-item">2-hour technical deep-dive with Yuno Solutions Engineering — run a live sandbox tx in the session</div>
+        <div class="tactic-item">Show architecture diagram: Yuno overlay on existing Adyen stack</div>
+        <div class="tactic-item">Let Jason's engineers evaluate API quality directly — don't ask him to trust a sales deck</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MELISSA -->
+  <div class="stk-panel" id="panel-melissa">
+    <div class="stk-header">
+      <div class="stk-avatar" style="background:rgba(220,254,109,0.12);color:var(--accent);">MT</div>
+      <div class="stk-info">
+        <h3>Melissa Tran — CEO <span class="tag tag-green" style="margin-left:8px;">Final Decision-Maker</span></h3>
+        <div class="stk-role">Ex-EA, ex-Ubisoft · Growth-focused · Defers to Priya + Carlos but has final say</div>
+        <div class="stk-quote">"We need to hit $400M TPV next year to support Series C valuation."</div>
+      </div>
+    </div>
+    <div class="stk-grid">
+      <div class="stk-card">
+        <h4>Value Proposition</h4>
+        <p>Yuno is the infrastructure that gets VoltPlay to $400M TPV and <strong>strengthens the Series C story</strong> — by recovering $11M in lost revenue this year AND launching India, Nigeria, and South Africa without adding headcount or engineering sprints.</p>
+      </div>
+      <div class="stk-card">
+        <h4>Key Messages</h4>
+        <ul>
+          <li>$11M revenue recovery + $840K cost savings = material EBITDA before Series C</li>
+          <li>India (UPI, Razorpay), Nigeria (Paystack, Flutterwave), South Africa (Peach Payments) — all live on Yuno today</li>
+          <li>New markets activate in weeks via dashboard — not 4–6 month PSP integrations</li>
+          <li>Operational leverage: payments team refocuses from firefighting to expansion</li>
+          <li>Yuno processes for McDonald's, Rappi, Avianca — enterprise-grade, not a startup risk</li>
+        </ul>
+      </div>
+      <div class="stk-card">
+        <h4>Engagement Tactics</h4>
+        <div class="tactic-item">Keep Melissa's materials to a 1-page executive summary — she reviews on behalf of Priya + Carlos</div>
+        <div class="tactic-item">Frame as "Series C readiness" decision, not a vendor swap</div>
+        <div class="tactic-item">Get a 15-min "pulse check" call with Melissa in Week 3 — framed as seeking her input on expansion strategy</div>
+        <div class="tactic-item">Yuno VP/C-Suite joins the final decision meeting — executive-to-executive alignment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION 3: FINANCIALS -->
+<section id="financials">
+  <div class="section-label">Section 03</div>
+  <h2>Commercial Proposal &amp; Financial Impact Model</h2>
+  <p class="section-sub">All assumptions explicit and tied to the dossier. Adjust the sliders to see live impact.</p>
+
+  <!-- Pricing Recommendation -->
+  <div style="margin-bottom:2.5rem;">
+    <h3 style="font-size:1rem;margin-bottom:0.5rem;">Pricing Recommendation</h3>
+    <div class="comp-grid" style="margin-top:1rem;">
+      <div class="comp-card">
+        <h4>Adyen (Today)</h4>
+        <div class="comp-row"><span class="metric">Blended MDR</span><span class="val bad">3.20%</span></div>
+        <div class="comp-row"><span class="metric">Annual fee ($240M)</span><span class="val bad">$7.68M</span></div>
+        <div class="comp-row"><span class="metric">Local LatAm acquiring</span><span class="val bad">✗ No</span></div>
+        <div class="comp-row"><span class="metric">DANA/OVO/OXXO/Boleto</span><span class="val bad">✗ 4–6 months</span></div>
+        <div class="comp-row"><span class="metric">Approval rate improvement</span><span class="val bad">Q1 2025 (vaporware?)</span></div>
+      </div>
+      <div class="comp-card">
+        <h4>Stripe</h4>
+        <div class="comp-row"><span class="metric">Blended MDR</span><span class="val neutral">2.77% effective</span></div>
+        <div class="comp-row"><span class="metric">Annual fee ($240M)</span><span class="val neutral">$6.65M</span></div>
+        <div class="comp-row"><span class="metric">Local LatAm acquiring</span><span class="val bad">✗ No</span></div>
+        <div class="comp-row"><span class="metric">DANA/OVO/OXXO/Boleto</span><span class="val bad">✗ 3rd-party plugins</span></div>
+        <div class="comp-row"><span class="metric">LatAm approval fix</span><span class="val bad">✗ Same problem</span></div>
+      </div>
+      <div class="comp-card winner">
+        <h4>✓ Yuno (Proposed)</h4>
+        <div class="comp-row"><span class="metric">Blended MDR</span><span class="val good">2.85%</span></div>
+        <div class="comp-row"><span class="metric">Annual fee ($240M)</span><span class="val good">$6.84M</span></div>
+        <div class="comp-row"><span class="metric">Local LatAm acquiring</span><span class="val good">✓ Cielo, Rede, OpenPay</span></div>
+        <div class="comp-row"><span class="metric">DANA/OVO/OXXO/Boleto</span><span class="val good">✓ Live today</span></div>
+        <div class="comp-row"><span class="metric">Approval rate improvement</span><span class="val good">✓ Structural, Day 1</span></div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:1rem;">
+      <p style="font-size:0.8rem;color:var(--muted);">
+        <strong style="color:var(--text);">Why 2.85% and not lower?</strong> Stripe is cheaper at 2.77% effective, but Stripe cannot do local acquiring in LatAm/SEA — the root cause of VoltPlay's problem. The $11M revenue recovery from approval rate improvement more than offsets the $192K/year premium vs. Stripe. Pricing at 2.85% also leaves Yuno room to negotiate a floor of 2.80% if Carlos pushes. We do NOT compete on price alone — we compete on value.
+      </p>
+    </div>
+  </div>
+
+  <!-- Interactive Financial Model -->
+  <h3 style="font-size:1rem;margin-bottom:1.5rem;">Interactive Revenue Recovery Model</h3>
+  <div class="fin-layout">
+    <div class="fin-controls">
+      <h3>Adjust Assumptions</h3>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>LatAm Approval Rate Improvement</span>
+          <span class="slider-val" id="latam-pct">+6pp</span>
+        </div>
+        <input type="range" id="latam-slider" min="2" max="12" value="6" step="1" oninput="updateModel()" />
+        <div class="slider-hint">68% → <span id="latam-new-rate">74%</span> | Basis: local acquiring via Cielo/Rede/OpenPay (8–15pp potential)</div>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>SEA Approval Rate Improvement</span>
+          <span class="slider-val" id="sea-pct">+4pp</span>
+        </div>
+        <input type="range" id="sea-slider" min="1" max="9" value="4" step="1" oninput="updateModel()" />
+        <div class="slider-hint">76% → <span id="sea-new-rate">80%</span> | Basis: DANA/OVO routing + card optimization</div>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Proposed Blended MDR</span>
+          <span class="slider-val" id="mdr-pct">2.85%</span>
+        </div>
+        <input type="range" id="mdr-slider" min="260" max="295" value="285" step="1" oninput="updateModel()" />
+        <div class="slider-hint">Adyen current: 3.20% · Adyen re-pitch: 2.95% · Stripe effective: 2.77%</div>
+      </div>
+      <div class="assumption-box">
+        <p>
+          <strong>Methodology:</strong> 5.8M approved LatAm transactions ÷ 0.68 = 8.53M total attempts.
+          Additional approvals = 8.53M × Δpp. Revenue = Δtx × $12.40 ATV (Priya's formula: mobile gamers rarely retry).
+          Same logic applies to SEA: 7.1M ÷ 0.76 = 9.34M attempts.
+        </p>
+      </div>
+    </div>
+
+    <div class="fin-results">
+      <div class="fin-result-card">
+        <div class="label">LatAm Revenue Recovery</div>
+        <div class="value" id="latam-recovery">$6.35M</div>
+        <div class="sub" id="latam-detail">512K additional approvals × $12.40</div>
+      </div>
+      <div class="fin-result-card">
+        <div class="label">SEA Revenue Recovery</div>
+        <div class="value" id="sea-recovery">$4.63M</div>
+        <div class="sub" id="sea-detail">374K additional approvals × $12.40</div>
+      </div>
+      <div class="fin-result-card">
+        <div class="label">Annual Cost Savings vs. Adyen Today</div>
+        <div class="value" id="cost-savings">$840K</div>
+        <div class="sub" id="cost-detail">3.20% → 2.85% on $240M volume</div>
+      </div>
+      <div class="fin-result-card accent-card">
+        <div class="label">Total Annual Value — Year 1</div>
+        <div class="value" id="total-year1">$11.84M</div>
+        <div class="sub">Revenue recovery + cost savings combined</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Operational Savings -->
+  <div style="margin-top:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;">
+    <h4 style="font-size:0.875rem;margin-bottom:0.75rem;">Operational Savings (often overlooked)</h4>
+    <p style="font-size:0.8rem;color:var(--muted);">
+      Priya's team (4 FTEs) currently spends ~40% of time on manual monitoring, PSP management, and payment method integrations.
+      With Yuno: estimated 20%. That's 2 people freed for India/Nigeria/South Africa launches.
+      <strong style="color:var(--text);">Direct value: $64K/year in redeployed labor. Indirect: $1.5M+ in avoided hiring costs for expansion markets.</strong>
+    </p>
+  </div>
+
+  <!-- 3-Year Model -->
+  <div style="margin-top:2rem;">
+    <h3 style="font-size:1rem;margin-bottom:1rem;">3-Year Value Summary</h3>
+    <div class="three-year">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th><th>TPV</th><th>Revenue Recovery</th><th>Cost Savings vs. Adyen Today</th><th>Total Annual Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Year 1 (2025)</td><td>$240M</td><td>$11.0M</td><td>$840K</td><td>$11.84M</td></tr>
+          <tr><td>Year 2 (2026)</td><td>$400M <span style="font-size:0.7rem;color:var(--muted);">+67% YoY</span></td><td>$18.3M</td><td>$1.40M</td><td>$19.70M</td></tr>
+          <tr><td>Year 3 (2027)</td><td>$520M <span style="font-size:0.7rem;color:var(--muted);">+30% YoY</span></td><td>$23.8M</td><td>$1.82M</td><td>$25.62M</td></tr>
+          <tr class="total"><td>3-Year Total</td><td>—</td><td>$53.1M</td><td>$4.06M</td><td>$57.16M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem;color:var(--muted);margin-top:0.75rem;">
+      *Year 2/3 revenue recovery scales proportionally with TPV growth, assuming same regional mix. Year 3 growth modeled conservatively at 30% vs. VoltPlay's current 62% YoY.
+    </p>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION 4: OBJECTIONS -->
+<section id="objections">
+  <div class="section-label">Section 04</div>
+  <h2>Objection Handling</h2>
+  <p class="section-sub">Prepared responses for the 4 objections that will come up. Click to expand each one.</p>
+
+  <div class="objection-list">
+    <div class="objection-item" onclick="toggleObjection(this)">
+      <div class="objection-header">
+        <div class="objection-header-left">
+          <span class="obj-person obj-jason">Jason — CTO</span>
+          <h4>"We spent 6 months on Adyen. Why add another layer of complexity?"</h4>
+        </div>
+        <span class="objection-arrow">▼</span>
+      </div>
+      <div class="objection-body">
+        <p>
+          That investment in Adyen is exactly why we're <em>not</em> asking you to replace it.
+          Yuno sits above your existing Adyen integration as a routing layer — Adyen stays in your stack as a PSP,
+          and none of your current code changes. Think of it as adding a traffic controller on top of infrastructure
+          you've already built. For a team that already has a working Adyen integration, typical time-to-live with
+          Yuno is 2–3 weeks — not 6 months. We'll send you our API docs and sandbox credentials today so your
+          engineers can evaluate the actual integration complexity, not a sales deck's description of it.
+          If after that review your team decides the lift isn't worth it, we'll respect that call — we'd rather
+          earn your trust with transparency than close a deal that creates engineering debt.
+        </p>
+        <div class="objection-cta">
+          Next step: Send Jason API docs + sandbox credentials before this proposal is delivered. Let engineering evaluate first.
+        </div>
+      </div>
+    </div>
+
+    <div class="objection-item" onclick="toggleObjection(this)">
+      <div class="objection-header">
+        <div class="objection-header-left">
+          <span class="obj-person obj-carlos">Carlos — CFO</span>
+          <h4>"Yuno is a much younger company. How do I know you'll still be around in 3 years?"</h4>
+        </div>
+        <span class="objection-arrow">▼</span>
+      </div>
+      <div class="objection-body">
+        <p>
+          That's exactly the right question when you're signing a 3-year deal, and I respect you for asking it
+          directly. Yuno is backed by Andreessen Horowitz, Tiger Global, and DST Global Partners — the same
+          institutional investors who backed Stripe and Adyen in their early stages. We closed a $25M Series A
+          in 2024, are SOC 2 Type 2 and PCI-DSS Level 1 certified, and currently process payments for McDonald's,
+          Rappi, and Avianca — companies whose CFOs conduct the same due diligence you're running right now.
+          We're happy to share audited financials and arrange a call between you and our CFO.
+          We can also structure contractual protections — source code escrow, SLA-backed financial penalties —
+          so that even in a worst-case scenario, VoltPlay is never left exposed.
+          The question isn't whether Yuno will be around; it's whether waiting for that certainty will cost
+          VoltPlay $11M in recoverable revenue while you wait.
+        </p>
+        <div class="objection-cta">
+          Next step: Schedule Carlos ↔ Yuno CFO call. Provide audited financials + investor reference letters. Structure escrow terms in contract.
+        </div>
+      </div>
+    </div>
+
+    <div class="objection-item" onclick="toggleObjection(this)">
+      <div class="objection-header">
+        <div class="objection-header-left">
+          <span class="obj-person obj-priya">Priya — Head of Payments</span>
+          <h4>"Adyen's smart retry logic launches Q1 2025. Why not just wait for that?"</h4>
+        </div>
+        <span class="objection-arrow">▼</span>
+      </div>
+      <div class="objection-body">
+        <p>
+          I understand the appeal — if Adyen can fix this without a vendor change, that's the path of least
+          resistance. But here's the structural problem: Adyen routes your LatAm transactions through EU-based
+          acquiring banks. Retry logic doesn't change the acquiring geography — it just re-attempts the same
+          cross-border transaction. Brazilian and Mexican issuers decline your transactions because they see a
+          European acquirer flagged as higher-risk cross-border traffic. Local acquiring — with Cielo and Rede
+          in Brazil, OpenPay in Mexico — changes the fundamental signal the issuer receives, which is why local
+          acquiring typically improves LatAm approval rates by 8–15 percentage points, not the 2–3pp retry
+          logic might deliver. Additionally, Adyen's Q1 2025 launch is after your January 15 contract renewal
+          deadline — you'd be extending a contract on a promise, not a result. Run a 30-day parallel pilot with
+          Yuno on your LatAm transactions — you'll have data before you decide, not a vendor's roadmap slide.
+        </p>
+        <div class="objection-cta">
+          Next step: Propose 30-day parallel pilot on LatAm traffic only. Let the approval rate data close the deal.
+        </div>
+      </div>
+    </div>
+
+    <div class="objection-item" onclick="toggleObjection(this)">
+      <div class="objection-header">
+        <div class="objection-header-left">
+          <span class="obj-person obj-melissa">Melissa — CEO</span>
+          <h4>"Can Yuno actually support India, Nigeria, South Africa — or do we still need another vendor?"</h4>
+        </div>
+        <span class="objection-arrow">▼</span>
+      </div>
+      <div class="objection-body">
+        <p>
+          This is where orchestration pays for itself in new markets — and it's the right question to ask before
+          committing. India, Nigeria, and South Africa are all live on Yuno's platform today: India through UPI,
+          Razorpay, and PayU; Nigeria through Paystack and Flutterwave; South Africa through Peach Payments and
+          Ozow for local EFT. Instead of your engineering team spending 4–6 months per market integrating a new
+          PSP — the timeline Adyen quoted for a single payment method — your team activates a new market in
+          Yuno's dashboard and sets routing rules. No new API integration, no new vendor contract, no new
+          compliance scope. The orchestration layer you build for VoltPlay today is the same infrastructure that
+          scales you to Series C and to $1B TPV. Every new market Adyen would charge you months of integration
+          time for, Yuno activates in weeks.
+        </p>
+        <div class="objection-cta">
+          Next step: Map out VoltPlay's H1 2025 expansion markets. Show Melissa a market activation timeline comparing Yuno vs. direct PSP integration.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SECTION 5: 90-DAY PLAN -->
+<section id="plan">
+  <div class="section-label">Section 05</div>
+  <h2>90-Day Deal Plan</h2>
+  <p class="section-sub">Adyen contract expires January 15. Decision deadline: December 20. 6 weeks to close.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem;">
+    <div>
+      <h3 style="font-size:0.875rem;margin-bottom:1.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Week-by-Week Milestones</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-week">Weeks 1–2 · Now</div>
+          <div class="timeline-title">Proposal delivery + Priya alignment</div>
+          <div class="timeline-desc">Submit this proposal. Pre-brief Priya before Carlos sees it. Send API docs + sandbox to Jason proactively — not waiting for him to ask.</div>
+          <div class="timeline-win">✓ Win criteria: Priya commits to champion internally + Jason deep-dive scheduled</div>
+          <div class="timeline-resources"><span class="resource-tag">AE (Saman)</span><span class="resource-tag">Solutions Engineer</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot warn"></div>
+          <div class="timeline-week">Week 3 · Critical</div>
+          <div class="timeline-title">Jason technical deep-dive</div>
+          <div class="timeline-desc">2-hour session: Yuno Solutions Eng + Jason + 2 engineers. Show Adyen overlay architecture. Run live sandbox transaction in the meeting.</div>
+          <div class="timeline-win">✓ Win criteria: Jason moves from skeptical to "this is manageable in 2–3 weeks"</div>
+          <div class="timeline-resources"><span class="resource-tag">Sr. Solutions Eng (Gaming)</span><span class="resource-tag">AE</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-week">Week 4</div>
+          <div class="timeline-title">Carlos financial review</div>
+          <div class="timeline-desc">1-hour session: Yuno VP Sales + CFO + Carlos. Walk through 3-year model. Share inDrive case study. Offer reference CFO call.</div>
+          <div class="timeline-win">✓ Win criteria: Carlos requests contract terms</div>
+          <div class="timeline-resources"><span class="resource-tag">VP Sales</span><span class="resource-tag">Yuno CFO</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot warn"></div>
+          <div class="timeline-week">Week 5</div>
+          <div class="timeline-title">Negotiate + finalize contract</div>
+          <div class="timeline-desc">Send contract draft. Price: 2.85% blended (floor: 2.80%). Include: SLA penalties, implementation guarantees, dedicated CSM.</div>
+          <div class="timeline-win">✓ Win criteria: Verbal agreement Priya + Carlos; Melissa calendar blocked</div>
+          <div class="timeline-resources"><span class="resource-tag">Legal</span><span class="resource-tag">VP Sales</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot success"></div>
+          <div class="timeline-week">Week 6 · Decision Deadline Dec 20</div>
+          <div class="timeline-title">Melissa executive close meeting</div>
+          <div class="timeline-desc">45-min executive meeting: Melissa + Priya + Carlos + Yuno VP. Revenue story + Series C framing. Do NOT re-open pricing.</div>
+          <div class="timeline-win">✓ Win criteria: Signed LOI or contract before Dec 20</div>
+          <div class="timeline-resources"><span class="resource-tag">Yuno VP/C-Suite</span><span class="resource-tag">AE</span></div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-week">Weeks 7–12 · Implementation</div>
+          <div class="timeline-title">Go-live before January 15</div>
+          <div class="timeline-desc">CSM assigned. Yuno overlay integration (2–3 weeks). First live tx via Yuno routing. Monitor LatAm rates weekly. India/Nigeria/SA activation planning begins.</div>
+          <div class="timeline-win">✓ Win criteria: 74%+ LatAm approval within 30 days of go-live</div>
+          <div class="timeline-resources"><span class="resource-tag">Customer Success</span><span class="resource-tag">Solutions Eng</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:0.875rem;margin-bottom:1.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Risk Mitigation</h3>
+      <div class="risk-table-wrap" style="margin-bottom:1.5rem;">
+        <table class="risk-table">
+          <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td>Jason stalls</td><td>Send sandbox NOW. Lower barrier before the formal ask.</td></tr>
+            <tr><td>Carlos extends Adyen</td><td>inDrive CFO reference call in Week 4. Data beats pitch.</td></tr>
+            <tr><td>Adyen drops price further</td><td>Win on value, not price. Reframe: cheaper Adyen vs. $11M richer VoltPlay.</td></tr>
+            <tr><td>Stripe gets aggressive</td><td>Coverage comparison: OXXO/Boleto/DANA/OVO — Stripe needs plugins.</td></tr>
+            <tr><td>Timeline slips past Dec 20</td><td>Propose 60-day pilot: Yuno on 20% LatAm traffic. Pilot converts when data validates.</td></tr>
+            <tr><td>Melissa disengaged</td><td>Week 3 "expansion strategy" call — not a sales call. Get her input early.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:0.875rem;margin-bottom:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Competitive Response Playbook</h3>
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="color:var(--danger);">If Adyen drops below 2.85%</h3>
+        <p>Do not match on price. Reframe: "Even at the same price, Adyen can't give you the $11M in approval rate recovery. You're not choosing between two prices — you're choosing between a cheaper Adyen or a richer VoltPlay." Accelerate Jason's technical deep-dive to build product stickiness before price becomes the only variable.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--warn);">If Stripe gets aggressive</h3>
+        <p>Build a payment method coverage comparison chart and send to Priya to validate with her team. Stripe has no local acquiring in LatAm/SEA. OXXO, Boleto, DANA, OVO require third-party plugins on Stripe. Frame Stripe as a "North America + Europe solution" — not a global gaming platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:0.5rem;">
+    <strong>VoltPlay Deal Strategy &amp; Commercial Proposal – Saman Mortazavi</strong>
+  </p>
+  <p>Yuno Business Development · Built with Claude Code · <span id="footer-date"></span></p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;color:var(--border);">
+    Data sourced from VoltPlay merchant dossier. All financial projections based on explicit assumptions stated in Section 03.
+  </p>
+</footer>
+
+<script>
+  // SET DATES
+  const dateStr = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(new Date());
+  document.getElementById('hero-date').textContent = dateStr;
+  document.getElementById('footer-date').textContent = dateStr;
+
+  // ANIMATED COUNTERS
+  function animateCounter(el, target, prefix, suffix, duration) {
+    let start = 0;
+    const increment = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += increment;
+      if (start >= target) {
+        start = target;
+        clearInterval(timer);
+      }
+      el.textContent = prefix + (start >= 1 ? '$' + start.toFixed(1) + 'M' : start.toFixed(2));
+    }, 16);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      animateCounter(document.getElementById('hero-revenue'), 11, '', '', 1200);
+      animateCounter(document.getElementById('hero-savings'), 0.84, '', '', 1000);
+      animateCounter(document.getElementById('hero-total'), 57.1, '', '', 1500);
+    }, 300);
+  });
+
+  // Override with proper formatting after animation
+  setTimeout(() => {
+    document.getElementById('hero-revenue').textContent = '$11M';
+    document.getElementById('hero-savings').textContent = '$840K';
+    document.getElementById('hero-total').textContent = '$57.1M';
+  }, 2200);
+
+  // STAKEHOLDER SWITCHER
+  function showStakeholder(id, btn) {
+    document.querySelectorAll('.stk-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.stk-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // FINANCIAL MODEL
+  function updateModel() {
+    const latamPP = parseInt(document.getElementById('latam-slider').value);
+    const seaPP = parseInt(document.getElementById('sea-slider').value);
+    const mdrRaw = parseInt(document.getElementById('mdr-slider').value);
+    const mdr = mdrRaw / 100;
+
+    // Update labels
+    document.getElementById('latam-pct').textContent = '+' + latamPP + 'pp';
+    document.getElementById('sea-pct').textContent = '+' + seaPP + 'pp';
+    document.getElementById('mdr-pct').textContent = mdr.toFixed(2) + '%';
+    document.getElementById('latam-new-rate').textContent = (68 + latamPP) + '%';
+    document.getElementById('sea-new-rate').textContent = (76 + seaPP) + '%';
+
+    // LatAm calc: 5.8M approved at 68%
+    const latamAttempts = 5.8 / 0.68;
+    const latamExtra = latamAttempts * (latamPP / 100);
+    const latamRevenue = latamExtra * 12.40;
+
+    // SEA calc: 7.1M approved at 76%
+    const seaAttempts = 7.1 / 0.76;
+    const seaExtra = seaAttempts * (seaPP / 100);
+    const seaRevenue = seaExtra * 12.40;
+
+    // Cost savings
+    const costSavings = 240 * (3.20 - mdr) / 100;
+
+    const totalYear1 = latamRevenue + seaRevenue + costSavings;
+
+    document.getElementById('latam-recovery').textContent = '$' + latamRevenue.toFixed(2) + 'M';
+    document.getElementById('latam-detail').textContent = (latamExtra * 1000).toFixed(0) + 'K additional approvals × $12.40';
+    document.getElementById('sea-recovery').textContent = '$' + seaRevenue.toFixed(2) + 'M';
+    document.getElementById('sea-detail').textContent = (seaExtra * 1000).toFixed(0) + 'K additional approvals × $12.40';
+    document.getElementById('cost-savings').textContent = costSavings >= 1 ? '$' + costSavings.toFixed(2) + 'M' : '$' + (costSavings * 1000).toFixed(0) + 'K';
+    document.getElementById('cost-detail').textContent = mdr.toFixed(2) + '% vs. 3.20% Adyen on $240M volume';
+    document.getElementById('total-year1').textContent = '$' + totalYear1.toFixed(2) + 'M';
+  }
+
+  updateModel();
+
+  // OBJECTION ACCORDION
+  function toggleObjection(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.objection-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.objection-body').classList.remove('visible');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      item.querySelector('.objection-body').classList.add('visible');
+    }
+  }
+</script>
+</body>
+</html>
